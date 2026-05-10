@@ -4,123 +4,124 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aegis Applied AI Research Lab</title>
+
   <style>
     :root {
-      --bg: #f7f9fc;
+      --bg: #f4f7fb;
       --card: #ffffff;
       --text: #172033;
-      --muted: #5c677d;
+      --muted: #5d6b82;
       --accent: #1f5eff;
-      --border: #dbe3f0;
+      --accent-dark: #173fbb;
+      --border: #d9e2ef;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
       background: var(--bg);
-      line-height: 1.65;
+      color: var(--text);
+      line-height: 1.7;
     }
 
-    .wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 32px 20px 48px;
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 28px 20px 50px;
     }
 
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #183b8c 55%, #1f5eff 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #163b88 55%, #1f5eff 100%);
       color: white;
-      border-radius: 18px;
-      padding: 44px 28px;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
-      margin-bottom: 24px;
+      border-radius: 20px;
+      padding: 50px 36px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
     }
 
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: 2.3rem;
+      margin: 0;
+      font-size: 2.7rem;
       line-height: 1.15;
     }
 
-    .hero p {
-      margin: 0;
-      max-width: 850px;
-      font-size: 1.05rem;
-      color: rgba(255,255,255,0.92);
+    .hero .tagline {
+      margin-top: 12px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: rgba(255,255,255,0.95);
     }
 
-    .pill-row {
+    .hero p {
+      margin-top: 22px;
+      max-width: 900px;
+      font-size: 1.06rem;
+      color: rgba(255,255,255,0.93);
+    }
+
+    .pill-container {
+      margin-top: 24px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
     }
 
     .pill {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 999px;
       background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.93rem;
       color: white;
-      border: 1px solid rgba(255,255,255,0.20);
-      font-size: 0.92rem;
-      white-space: nowrap;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
-      margin-top: 20px;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 22px;
+      margin-top: 24px;
     }
 
     .card {
       background: var(--card);
+      border-radius: 18px;
+      padding: 26px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(18, 38, 63, 0.04);
+      box-shadow: 0 8px 25px rgba(20,40,80,0.05);
     }
 
     h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: var(--accent-dark);
     }
 
     h3 {
-      margin: 0 0 8px;
-      font-size: 1.08rem;
-    }
-
-    p {
-      margin: 0 0 12px;
+      margin-bottom: 8px;
+      color: var(--accent-dark);
     }
 
     ul {
-      margin: 10px 0 0;
-      padding-left: 20px;
+      padding-left: 22px;
     }
 
     li {
-      margin: 8px 0;
-    }
-
-    .section {
-      margin-top: 20px;
+      margin-bottom: 8px;
     }
 
     .project {
       border-top: 1px solid var(--border);
-      padding-top: 16px;
-      margin-top: 16px;
+      margin-top: 20px;
+      padding-top: 20px;
     }
 
     .meta {
       color: var(--muted);
       font-size: 0.95rem;
+      margin-bottom: 10px;
     }
 
     a {
@@ -133,190 +134,252 @@
     }
 
     .footer {
-      margin-top: 20px;
+      text-align: center;
+      margin-top: 35px;
       color: var(--muted);
       font-size: 0.95rem;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .grid {
         grid-template-columns: 1fr;
       }
 
       .hero h1 {
-        font-size: 1.9rem;
+        font-size: 2.1rem;
       }
     }
   </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <h1>Aegis Applied AI Research Lab</h1>
-      <p>
-        An independent research lab focused on trustworthy, transferable, and physics-aware AI
-        for reliability-critical engineering systems. The lab works across structural health
-        monitoring, prognostics, digital twins, uncertainty quantification, and operational
-        decision support for industrial and renewable-energy assets.
-      </p>
 
-      <div class="pill-row">
-        <span class="pill">Applied AI</span>
-        <span class="pill">Reliability Intelligence</span>
-        <span class="pill">Prognostics</span>
-        <span class="pill">Digital Twins</span>
-        <span class="pill">SHM</span>
-        <span class="pill">Uncertainty Quantification</span>
-        <span class="pill">Sensor Fusion</span>
-        <span class="pill">Renewable Energy Systems</span>
-      </div>
-    </section>
+<div class="container">
 
-    <div class="grid">
-      <section class="card">
-        <h2>About</h2>
-        <p>
-          The lab develops machine learning methods that remain useful in real engineering
-          settings: under limited failure data, across changing operating conditions, and in
-          systems where reliability and interpretability matter as much as accuracy.
-        </p>
-        <p>
-          Core ideas include calibrated prediction, uncertainty-aware decision support,
-          cross-domain transfer, physics-guided degradation modeling, and practical deployment
-          for industrial monitoring and maintenance.
-        </p>
+  <section class="hero">
+    <h1>Aegis Applied AI Research Lab</h1>
 
-        <div class="section">
-          <h3>Research Themes</h3>
-          <ul>
-            <li>Structural Health Monitoring (SHM)</li>
-            <li>Remaining Useful Life (RUL) estimation</li>
-            <li>Prognostics and Health Management</li>
-            <li>Digital twins for engineering systems</li>
-            <li>Trustworthy and explainable AI</li>
-            <li>Predictive maintenance and condition-based maintenance</li>
-            <li>Uncertainty-aware operational decision support</li>
-            <li>Physics-aware degradation and reliability modeling</li>
-            <li>Heterogeneous sensor fusion and SCADA analytics</li>
-          </ul>
-        </div>
-      </section>
-
-      <aside class="card">
-        <h2>Contact</h2>
-        <p><strong>Location:</strong> Hamburg, Germany</p>
-        <p><strong>Email:</strong> your.email@example.com</p>
-        <p><strong>GitHub:</strong> your GitHub or organization link</p>
-        <p><strong>ORCID:</strong> add your ORCID here</p>
-
-        <div class="section">
-          <h3>Representative Domains</h3>
-          <ul>
-            <li>Renewable-energy infrastructure</li>
-            <li>Composite structures</li>
-            <li>Heavy-duty vehicles</li>
-            <li>Pumps and rotating machinery</li>
-            <li>Aerospace and energy systems</li>
-            <li>Nuclear and hybrid sustainable systems</li>
-          </ul>
-        </div>
-      </aside>
+    <div class="tagline">
+      AEGIS — Applied AI for Engineering, Guided Intelligence, and Systems Reliability
     </div>
 
-    <section class="card section">
-      <h2>Selected Projects</h2>
+    <p>
+      An independent research lab focused on trustworthy, transferable, and physics-aware
+      artificial intelligence for reliability-critical engineering systems.
+      The lab develops advanced methods for structural health monitoring,
+      prognostics, digital twins, uncertainty quantification, and operational
+      decision support across industrial and renewable-energy infrastructure.
+    </p>
 
-      <div class="project">
-        <h3>Trustworthy Transferable Reliability Intelligence for Renewable-Energy Infrastructure</h3>
-        <p class="meta">
-          Wind-turbine SCADA-based reliability intelligence, cross-farm generalization, sensor fusion,
-          and uncertainty-aware operational decision support.
-        </p>
-        <p>
-          This project emphasizes long-term industrial-scale SCADA evidence, physics-aware degradation
-          representation, heterogeneous sensor fusion, and practical implications for renewable-system
-          reliability. A key goal is to build models that transfer across farms and operating conditions
-          while remaining calibrated and actionable for maintenance planning.
-        </p>
-        <p>
-          Dataset:
-          <a href="https://zenodo.org/records/15846963" target="_blank" rel="noopener noreferrer">
-            Zenodo record 15846963
-          </a>
-        </p>
-      </div>
+    <div class="pill-container">
+      <div class="pill">Applied AI</div>
+      <div class="pill">Reliability Intelligence</div>
+      <div class="pill">Prognostics</div>
+      <div class="pill">Digital Twins</div>
+      <div class="pill">SHM</div>
+      <div class="pill">Physics-Aware AI</div>
+      <div class="pill">Uncertainty Quantification</div>
+      <div class="pill">Sensor Fusion</div>
+      <div class="pill">Renewable Energy Systems</div>
+    </div>
+  </section>
 
-      <div class="project">
-        <h3>Physics-Informed Probabilistic Learning for Fatigue Crack Growth and RUL Prediction</h3>
-        <p class="meta">
-          Hybrid AI-physics modeling for aluminium alloys, with uncertainty bounds and digital-twin
-          interpretation.
-        </p>
-        <p>
-          This line of work combines Gaussian process regression and physics-informed neural networks
-          to model crack growth, quantify uncertainty, and support remaining-useful-life estimation
-          under sparse fatigue data.
-        </p>
-      </div>
+  <div class="grid">
 
-      <div class="project">
-        <h3>Calibrated and Cost-Sensitive Predictive Maintenance for the Scania APS System</h3>
-        <p class="meta">
-          Reliability engineering, explainable AI, calibration, decision thresholds, and operator-facing
-          dashboarding.
-        </p>
-        <p>
-          This work focuses on leakage-safe evaluation, cost-aware decision support, calibrated
-          probability estimates, uncertainty communication, and SHAP-based explanation for predictive
-          maintenance in heavy-duty vehicles.
-        </p>
-      </div>
+    <section class="card">
+      <h2>About the Lab</h2>
 
-      <div class="project">
-        <h3>Multi-Horizon Probabilistic and Explainable AI for Risk-Aware Maintenance</h3>
-        <p class="meta">
-          Risk framing for data-scarce maintenance, with horizon-specific failure probability models.
-        </p>
-        <p>
-          Instead of only predicting a point RUL estimate, this project treats maintenance as a
-          probabilistic risk problem and provides actionable failure likelihoods across multiple
-          future horizons with calibrated uncertainty.
-        </p>
-      </div>
-    </section>
+      <p>
+        Aegis Applied AI Research Lab develops practical and trustworthy AI methods
+        for engineering systems where reliability, uncertainty, interpretability,
+        and operational safety are essential.
+      </p>
 
-    <section class="card section">
-      <h2>Selected Expertise</h2>
+      <p>
+        The research emphasizes uncertainty-aware prediction, physics-guided learning,
+        cross-domain transferability, digital twins, and explainable AI for
+        real-world industrial deployment under changing operating conditions
+        and limited failure data.
+      </p>
+
+      <h3>Research Areas</h3>
+
       <ul>
-        <li>Trustworthy machine learning for engineering systems</li>
-        <li>Uncertainty quantification and calibration</li>
-        <li>Digital twin development for monitoring and prognostics</li>
-        <li>Physics-guided surrogate modeling</li>
-        <li>Transfer learning and cross-domain generalization</li>
-        <li>Explainable AI for high-stakes industrial decisions</li>
-        <li>Reliability-based decision support</li>
-        <li>Condition monitoring from sensor and SCADA data</li>
+        <li>Structural Health Monitoring (SHM)</li>
+        <li>Remaining Useful Life (RUL) Estimation</li>
+        <li>Digital Twins for Engineering Systems</li>
+        <li>Prognostics and Health Management (PHM)</li>
+        <li>Trustworthy and Explainable AI</li>
+        <li>Physics-Aware Machine Learning</li>
+        <li>Reliability Intelligence</li>
+        <li>Uncertainty Quantification and Calibration</li>
+        <li>Cross-Domain Transfer Learning</li>
+        <li>Predictive Maintenance and Decision Support</li>
+        <li>SCADA Analytics and Sensor Fusion</li>
+        <li>Renewable-Energy Infrastructure Monitoring</li>
       </ul>
     </section>
 
-    <section class="card section">
-      <h2>Research Profile</h2>
-      <p>
-        The lab’s direction is shaped by work across aerospace, nuclear systems, composites,
-        renewable-energy infrastructure, transportation, and industrial maintenance. The common
-        thread is practical AI for engineering systems where failure is expensive, data are limited,
-        and decisions must be trustworthy.
-      </p>
-      <p>
-        Earlier work includes uncertainty quantification, robust optimization, surrogate modeling,
-        and physics-based learning in computational fluid dynamics, materials engineering, and
-        digital-twin-enabled systems.
-      </p>
-    </section>
+    <aside class="card">
 
-    <div class="footer">
-      Aegis Applied AI Research Lab, Hamburg, Germany
-    </div>
+      <h2>Contact</h2>
+
+      <p>
+        <strong>Location:</strong><br>
+        Hamburg, Germany
+      </p>
+
+      <p>
+        <strong>Email:</strong><br>
+        aegisappliedairesearchlab@gmail.com
+      </p>
+
+      <p>
+        <strong>GitHub:</strong><br>
+        <a href="https://github.com/Aegis-Applied-AI-Research-Lab" target="_blank">
+          github.com/Aegis-Applied-AI-Research-Lab
+        </a>
+      </p>
+
+      <p>
+        <strong>Website:</strong><br>
+        <a href="https://aegis-applied-ai-research-lab.github.io/" target="_blank">
+          aegis-applied-ai-research-lab.github.io
+        </a>
+      </p>
+
+      <h3>Representative Domains</h3>
+
+      <ul>
+        <li>Renewable-Energy Infrastructure</li>
+        <li>Industrial AI Systems</li>
+        <li>Heavy-Duty Vehicle Systems</li>
+        <li>Composite Structural Reliability</li>
+        <li>Fatigue Crack Growth Modeling</li>
+        <li>Operational Risk Analytics</li>
+        <li>Smart Maintenance Systems</li>
+      </ul>
+
+    </aside>
+
   </div>
+
+  <section class="card" style="margin-top:22px;">
+
+    <h2>Selected Projects</h2>
+
+    <div class="project">
+      <h3>
+        Trustworthy Transferable Reliability Intelligence for Renewable-Energy Infrastructure
+      </h3>
+
+      <div class="meta">
+        Wind-turbine SCADA analytics • uncertainty-aware operational intelligence • cross-farm generalization
+      </div>
+
+      <p>
+        This project develops trustworthy and transferable AI models for
+        renewable-energy infrastructure using large-scale industrial SCADA data.
+        The work focuses on uncertainty-aware operational decision support,
+        heterogeneous sensor fusion, physics-aware degradation representation,
+        and reliability-centric predictive analytics across changing farms
+        and operational conditions.
+      </p>
+
+      <ul>
+        <li>Cross-farm transferability and generalization</li>
+        <li>Long-term industrial-scale SCADA evidence</li>
+        <li>Physics-aware degradation learning</li>
+        <li>Uncertainty-aware reliability prediction</li>
+        <li>Operational decision support under uncertainty</li>
+        <li>Renewable-system reliability intelligence</li>
+      </ul>
+
+      <p>
+        Dataset:
+        <a href="https://zenodo.org/records/15846963" target="_blank">
+          Wind Turbine SCADA Data for Early Fault Detection
+        </a>
+      </p>
+    </div>
+
+    <div class="project">
+      <h3>
+        Physics-Informed Probabilistic Learning for Fatigue Crack Growth and RUL Prediction
+      </h3>
+
+      <div class="meta">
+        Digital twins • Gaussian processes • PINNs • probabilistic degradation modeling
+      </div>
+
+      <p>
+        Research on hybrid physics-AI methods for crack propagation and fatigue
+        degradation under sparse and uncertain conditions. The work combines
+        probabilistic learning, Gaussian process regression, and
+        physics-informed neural networks to improve digital-twin-enabled
+        structural reliability assessment.
+      </p>
+    </div>
+
+    <div class="project">
+      <h3>
+        Explainable and Cost-Sensitive Predictive Maintenance for Heavy-Duty Vehicle Systems
+      </h3>
+
+      <div class="meta">
+        Calibration • explainable AI • predictive maintenance • uncertainty communication
+      </div>
+
+      <p>
+        This work focuses on trustworthy predictive maintenance frameworks
+        for industrial vehicle systems, emphasizing calibrated probabilities,
+        explainability, leakage-safe evaluation, operational risk,
+        and cost-sensitive decision support.
+      </p>
+    </div>
+
+    <div class="project">
+      <h3>
+        Multi-Horizon Probabilistic Maintenance Intelligence
+      </h3>
+
+      <div class="meta">
+        Risk-aware maintenance • probabilistic forecasting • uncertainty-aware AI
+      </div>
+
+      <p>
+        Development of probabilistic maintenance frameworks that estimate
+        future failure likelihoods across multiple prediction horizons,
+        enabling risk-aware maintenance planning under operational uncertainty.
+      </p>
+    </div>
+
+  </section>
+
+  <section class="card" style="margin-top:22px;">
+
+    <h2>Research Vision</h2>
+
+    <p>
+      The lab aims to bridge applied artificial intelligence, engineering reliability,
+      and digital-twin-driven operational intelligence for industrial systems
+      operating under uncertainty and evolving real-world conditions.
+    </p>
+
+    <p>
+      A central goal is to develop transferable and trustworthy AI systems that
+      remain robust, interpretable, and actionable across domains where failures
+      are expensive, data are imperfect, and operational decisions carry
+      significant engineering consequences.
+    </p>
+
+  </section>
+
+  <div class="footer">
+    Aegis Applied AI Research Lab • Hamburg, Germany
+  </div>
+
+</div>
+
 </body>
 </html>
